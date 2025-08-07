@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ИНТЕНСИВ «ИМПУЛЬС» — лендинг</title>
+  <meta name="description" content="Интенсив «ИМПУЛЬС»: 5 недель возвращения к себе — ежедневные практики, Zoom-встречи и поддерживающий чат." />
+  <link rel="preconnect" href="https://unpkg.com">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html,body { background:#0b1220; }
+  </style>
+</head>
+<body class="min-h-screen text-white">
+  <div id="root"></div>
+
+  <!-- React 18 UMD + Babel (for JSX in-browser) -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <script type="text/babel">
+    // ==== Component code from your latest canvas (clean, no escaping glitches) ====
+    const { useMemo, useState, useEffect } = React;
+
+    const CONFIG = {
+      brand: "ИМПУЛЬС",
+      title: "ИНТЕНСИВ «ИМПУЛЬС»: 5 недель возвращения к себе",
+      subtitle:
+        "35‑дневная программа, чтобы выйти из автопилота и фоновой тревоги в устойчивый поток: ежедневные аудио‑практики, еженедельные Zoom‑встречи и поддерживающий чат (≤ 8 человек). Старт 10 августа.",
+      startISO: "",
+      duration: "5 недель • 35 дней • онлайн (Zoom) + чат",
+      location: "Онлайн · Zoom",
+      earlyPrice: "33 900 ₽",
+      fullPrice: "",
+      cta: "Записаться",
+      whatsappLink: "",
+      telegramLink: "https://t.me/natalipd",
+      logoUrl: "",
+      logoAlt: "IMPULSE logo",
+    };
+
+    function classNames(...c) {
+      return c.filter(Boolean).join(" ");
+    }
+
+    function useCountdown(targetISO) {
+      const [diff, setDiff] = useState(0);
+      useEffect(() => {
+        if (!targetISO) return;
+        const target = new Date(targetISO).getTime();
+        const tick = () => setDiff(Math.max(0, target - Date.now()));
+        tick();
+        const t = setInterval(tick, 1000);
+        return () => clearInterval(t);
+      }, [targetISO]);
+
+      const parts = useMemo(() => {
+        if (!diff) return null;
+        const s = Math.floor(diff / 1000);
+        const days = Math.floor(s / 86400);
+        const hours = Math.floor((s % 86400) / 3600);
+        const minutes = Math.floor((s % 3600) / 60);
+        const seconds = s % 60;
+        return { days, hours, minutes, seconds };
+      }, [diff]);
+
+      return parts;
+    }
+
+    const CheckIcon = (props) => (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" {...props}>
+        <path d="M20 6L9 17l-5-5" />
+      </svg>
+    );
+    const ClockIcon = (props) => (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" {...props}>
+        <circle cx="12" cy="12" r="10" />
+        <path d="M12 6v6l4 2" />
+      </svg>
+    );
+    const MapPinIcon = (props) => (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" {...props}>
+        <path d="M12 21s-6-4.35-6-10a6 6 0 1112 0c0 5.65-6 10-6 10z" />
+        <circle cx="12" cy="11" r="2.5" />
+      </svg>
+    );
+
+    function ImpulseIntensiveLanding() {
+      const timer = useCountdown(CONFIG.startISO);
+      const [form, setForm] = useState({ name: "", email: "", contact: "", comment: "", agree: true });
+      const [sent, setSent] = useState(false);
+      const [loading, setLoading] = useState(false);
+
+      const onChange = (e) => {
+        const { name, value, type, checked } = e.target;
+        setForm((f) => ({ ...f, [name]: type === "checkbox" ? checked : value }));
+      };
+
+      async function handleSubmit(e) {
+        e.preventDefault();
+        if (!form.name || !form.email || !form.contact || !form.agree) {
+          alert("Пожалуйста, заполните имя, email, контакт и согласие.");
+          return;
+        }
+        try {
+          setLoading(true);
+          const payload = { ...form, createdAt: new Date().toISOString() };
+          const key = "impulse_registrations";
+          const prev = JSON.parse(localStorage.getItem(key) || "[]");
+          prev.push(payload);
+          localStorage.setItem(key, JSON.stringify(prev));
+          setSent(true);
+        } catch (err) {
+          console.error(err);
+          alert("Не получилось отправить. Напишите мне в Telegram, и я вас зарегистрирую.");
+        } finally {
+          setLoading(false);
+        }
+      }
+
+      return (
+        <div className="min-h-screen bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950 text-white">
+          {/* Навбар */}
+          <header className="sticky top-0 z-30 backdrop-blur supports-[backdrop-filter]:bg-white/5 bg-white/5">
+            <div className="mx-auto max-w-6xl px-4 py-3 flex items-center justify-between">
+              <a href="#top" className="flex items-center gap-2 font-semibold tracking-wide text-white/90 hover:text-white">{CONFIG.logoUrl ? <img src={CONFIG.logoUrl} alt={CONFIG.logoAlt || CONFIG.brand} className="h-7 w-auto" /> : CONFIG.brand}</a>
+              <nav className="hidden md:flex items-center gap-6 text-sm text-white/70">
+                <a href="#program" className="hover:text-white">Программа</a>
+                <a href="#forwhom" className="hover:text-white">Кому подойдёт</a>
+                <a href="#result" className="hover:text-white">Результат</a>
+                <a href="#format" className="hover:text-white">Формат</a>
+                <a href="#coach" className="hover:text-white">Кто ведёт</a>
+                <a href="#register" className="px-3 py-1 rounded-xl bg-white text-slate-900 font-medium hover:bg-slate-200">{CONFIG.cta}</a>
+              </nav>
+            </div>
+          </header>
+
+          {/* HERO */}
+          <section id="top" className="relative overflow-hidden">
+            <div className="absolute inset-0 opacity-20 bg-[radial-gradient(60rem_40rem_at_70%_-10%,#ff2d89,transparent),radial-gradient(50rem_30rem_at_30%_-20%,#7c4dff,transparent)]" />
+            <div className="mx-auto max-w-6xl px-4 py-16 md:py-24">
+              <div className="grid md:grid-cols-2 gap-10 items-center">
+                <div>
+                  <h1 className="text-3xl md:text-5xl font-bold leading-tight">
+                    {CONFIG.title}
+                  </h1>
+                  <p className="mt-5 text-white/80 text-base md:text-lg">{CONFIG.subtitle}</p>
+                  <div className="mt-6 flex flex-wrap items-center gap-4 text-sm text-white/80">
+                    <span className="inline-flex items-center gap-2"><ClockIcon className="w-5 h-5" /> {CONFIG.duration}</span>
+                    <span className="inline-flex items-center gap-2"><MapPinIcon className="w-5 h-5" /> {CONFIG.location}</span>
+                  </div>
+
+                  <div className="mt-8 flex flex-wrap gap-3">
+                    <a href="#register" className="inline-flex items-center justify-center rounded-2xl px-5 py-3 bg-gradient-to-r from-fuchsia-400 to-indigo-400 text-slate-900 font-semibold hover:opacity-90 transition">
+                      {CONFIG.cta}
+                    </a>
+                    {CONFIG.telegramLink && (
+                      <a href={CONFIG.telegramLink} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center rounded-2xl px-5 py-3 ring-1 ring-white/20 hover:bg-white/5">Задать вопрос в Telegram</a>
+                    )}
+                  </div>
+                </div>
+
+                <div className="md:justify-self-end">
+                  <div className="relative p-[2px] rounded-3xl bg-gradient-to-br from-fuchsia-400/60 via-indigo-400/40 to-transparent">
+                    <div className="rounded-3xl bg-slate-950 p-6 md:p-8">
+                      <ul className="space-y-3 text-white/80">
+                        {["Легче засыпаешь и просыпаешься без тревоги", "Появляется прилив энергии в течение дня", "Снижается фоновый стресс и усталость", "Тишина в голове и ясность действий"].map((t) => (
+                          <li key={t} className="flex items-start gap-3">
+                            <CheckIcon className="w-5 h-5 mt-0.5 text-fuchsia-300" /> <span>{t}</span>
+                          </li>
+                        ))}
+                      </ul>
+                      <div className="mt-6 rounded-xl bg-white/5 p-4 flex items-center justify-between">
+                        <div>
+                          <div className="text-white/70 text-xs">стоимость</div>
+                          <div className="text-2xl font-bold">{CONFIG.earlyPrice}</div>
+                        </div>
+                        <a href="#register" className="rounded-xl bg-white text-slate-900 font-semibold px-4 py-2 hover:bg-slate-200">Записаться</a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </section>
+
+          {/* Программа — 5 недель */}
+          <section id="program" className="mx-auto max-w-6xl px-4 py-16">
+            <h2 className="text-2xl md:text-3xl font-bold">Программа</h2>
+            <div className="mt-8 grid md:grid-cols-2 gap-6">
+              {[
+                {
+                  title: "Неделя 1 — «Я здесь»",
+                  items: [
+                    "Фокус: присутствие и выход из шума мыслей",
+                    "Практики: медитация «Вдох‑выдох»; утренние/вечерние страницы",
+                    "Результат: ловишь первые паузы в шуме; замечаешь, где тело автоматически напрягается",
+                  ],
+                },
+                {
+                  title: "Неделя 2 — «Я чувствую»",
+                  items: [
+                    "Фокус: развиваем телесную чувствительность",
+                    "Практики: медитация «Скан тела» (5–10 минут); карта ощущений",
+                    "Результат: учишься останавливать поток мыслей, переводя фокус в ощущения; высвобождается энергия",
+                  ],
+                },
+                {
+                  title: "Неделя 3 — «Я слышу импульс»",
+                  items: [
+                    "Фокус: замечать, что реально влияет на энергию",
+                    "Практики: медитация + трекер дня «что наполняет/что забирает энергию»",
+                    "Результат: видишь конкретные ежедневные действия, меняющие состояние",
+                  ],
+                },
+                {
+                  title: "Неделя 4 — «Я разрешаю»",
+                  items: [
+                    "Фокус: работа с тенью и внутренними запретами",
+                    "Практики: трекер «какой мне нельзя быть» и «какой надо, чтобы меня любили»",
+                    "Результат: снимаешь ограничивающие установки, чувствуешь высвобождение энергии",
+                  ],
+                },
+                {
+                  title: "Неделя 5 — «Я действую»",
+                  items: [
+                    "Фокус: ежедневные маленькие шаги из импульса",
+                    "Практики: слышишь импульсы и воплощаешь их в действия; финальный ритуал",
+                    "Результат: фиксируешь навык телесного «да/нет», создаёшь личный якорь возврата в состояние",
+                  ],
+                },
+              ].map((block) => (
+                <div key={block.title} className="rounded-2xl p-6 bg-white/5 ring-1 ring-white/10">
+                  <h3 className="font-semibold text-lg">{block.title}</h3>
+                  <ul className="mt-3 space-y-2 text-white/80 list-disc list-inside">
+                    {block.items.map((it) => (
+                      <li key={it}>{it}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section id="forwhom" className="mx-auto max-w-6xl px-4 py-16">
+            <h2 className="text-2xl md:text-3xl font-bold">Кому подойдёт</h2>
+            <div className="mt-6 grid md:grid-cols-3 gap-6">
+              {[
+                "Хочется выйти из усталости и перегруза, но без насилия над собой",
+                "Есть ощущение, что живёшь на автомате и потерялся вкус",
+                "Нужен мягкий перезапуск и ясность, куда двигаться дальше",
+                "Ищешь практики, которые реально заземляют и помогают действовать",
+                "Нужно научиться слышать себя в шуме внешних ожиданий",
+                "Хочешь больше свободы, энергии и честности с собой",
+              ].map((t) => (
+                <div key={t} className="rounded-2xl p-6 bg-white/5 ring-1 ring-white/10 flex gap-3">
+                  <CheckIcon className="w-5 h-5 mt-1 text-fuchsia-300 flex-shrink-0" />
+                  <p className="text-white/80">{t}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          {/* Результат */}
+          <section id="result" className="mx-auto max-w-6xl px-4 py-16">
+            <h2 className="text-2xl md:text-3xl font-bold">После интенсива ты</h2>
+            <div className="mt-6 grid md:grid-cols-2 gap-6">
+              {[
+                "Соберёшь свою карту телесных маркеров и поймёшь, где твоё 'да'",
+                "Снизишь кортизоловый перегрев простыми 6‑минутными протоколами",
+                "Поймаешь 1–2 живых импульса и сделаешь первые шаги",
+                "Сформируешь план на 14 дней, который тянет делать",
+                "Вернёшь контакт с собой и спокойное ощущение опоры",
+              ].map((t) => (
+                <div key={t} className="rounded-2xl p-6 bg-white/5 ring-1 ring-white/10 flex gap-3">
+                  <CheckIcon className="w-5 h-5 mt-1 text-fuchsia-300 flex-shrink-0" />
+                  <p className="text-white/80">{t}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          {/* Формат и цена */}
+          <section id="format" className="mx-auto max-w-6xl px-4 py-16">
+            <div className="grid md:grid-cols-2 gap-8 items-start">
+              <div className="rounded-2xl p-6 bg-white/5 ring-1 ring-white/10">
+                <h3 className="text-xl font-semibold">Формат</h3>
+                <ul className="mt-3 space-y-2 text-white/80 list-disc list-inside">
+                  <li>Ежедневно — аудио + короткие практики для поддержания ресурсного состояния и создания новых нейронных связей</li>
+                  <li>Раз в неделю — Zoom‑эфир 60 минут с лайв‑практикой</li>
+                  <li>Закрытый чат поддержки (≤ 8 чел)</li>
+                  <li>Голосовые от меня с разборами</li>
+                  <li>Мягкие задания на неделю</li>
+                  <li>Коучинговые механики для работы со своим состоянием</li>
+                  <li>Рекомендации книг и фильмов по теме</li>
+                  <li>Промты для нейросетей для самокоучинга и саморефлексии</li>
+                  <li>Материалы и чат доступны 3 месяца</li>
+                </ul>
+                <div className="mt-4 text-white/70 text-sm flex flex-col gap-1">
+                  {CONFIG.startISO ? (
+                    <div className="inline-flex items-center gap-2"><ClockIcon className="w-4 h-4" /> Старт: {new Date(CONFIG.startISO).toLocaleString()}</div>
+                  ) : (
+                    <div className="inline-flex items-center gap-2"><ClockIcon className="w-4 h-4" /> Дата: будет объявлена</div>
+                  )}
+                  <div className="inline-flex items-center gap-2"><MapPinIcon className="w-4 h-4" /> Платформа: {CONFIG.location}</div>
+                </div>
+              </div>
+
+              <div className="rounded-2xl p-6 bg-white/5 ring-1 ring-white/10">
+                <h3 className="text-xl font-semibold">Стоимость</h3>
+                <div className="mt-4 flex items-end gap-3">
+                  <div className="text-3xl font-bold">{CONFIG.earlyPrice}</div>
+                  {CONFIG.fullPrice && (<div className="text-white/50 line-through">{CONFIG.fullPrice}</div>)}
+                </div>
+                <p className="mt-2 text-white/70 text-sm">Мест всего 8 — чтобы я успела дать обратную связь каждому.</p>
+                <a href="#register" className="mt-6 inline-flex items-center justify-center rounded-2xl px-5 py-3 bg-gradient-to-r from-fuchsia-400 to-indigo-400 text-slate-900 font-semibold hover:opacity-90 transition">
+                  {CONFIG.cta}
+                </a>
+              </div>
+            </div>
+          </section>
+
+          {/* Обо мне */}
+          <section id="coach" className="mx-auto max-w-6xl px-4 py-16">
+            <div className="grid md:grid-cols-3 gap-8 items-start">
+              <div className="md:col-span-2">
+                <h2 className="text-2xl md:text-3xl font-bold">Кто ведёт</h2>
+                <p className="mt-4 text-white/80 leading-relaxed">
+                  Наташа — коуч и практик, прожившая путь от выгорания и бизнеса ради денег к честности и глубине. Помогает людям в переходах — возвращаться к себе, слышать тело и делать шаги из своей правды. 10+ лет опыта в бизнесе (чайный бренд, посуда, школа по маркетплейсам), финалист стартап‑академии Сколково, создатель сообщества Impulse. Работает через внимание, телесные практики и мягкую, но глубокую трансформацию.
+                </p>
+              </div>
+              <div className="rounded-2xl p-6 bg-white/5 ring-1 ring-white/10">
+                <h3 className="text-xl font-semibold">Подход</h3>
+                <ul className="mt-3 space-y-2 text-white/80 list-disc list-inside">
+                  <li>Тело как главный источник данных</li>
+                  <li>Меньше насилия — больше чуткости</li>
+                  <li>Практичность и реальные шаги</li>
+                  <li>Честность и опора на себя</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          {/* FAQ */}
+          <section id="faq" className="mx-auto max-w-6xl px-4 py-16">
+            <h2 className="text-2xl md:text-3xl font-bold">Вопросы и ответы</h2>
+            <div className="mt-6 grid md:grid-cols-2 gap-6">
+              {[
+                {
+                  q: "Если я не смогу быть онлайн?",
+                  a: "Будут записи всех эфиров и материалы. Можно проходить в удобном ритме в течение 30 дней.",
+                },
+                {
+                  q: "Подойдёт ли, если у меня нет практик?",
+                  a: "Да. Интенсив построен на простых шагах и участии через тело. Всё объясняю понятно и безопасно.",
+                },
+                {
+                  q: "Какой уровень вовлечённости нужен?",
+                  a: "Достаточно 60–90 минут в день в дни интенсива + 10–15 минут на практики между встречами.",
+                },
+                {
+                  q: "Можно ли рассрочку?",
+                  a: "Да, напишите при регистрации в комментарии — договоримся об удобном формате.",
+                },
+              ].map((f) => (
+                <div key={f.q} className="rounded-2xl p-6 bg-white/5 ring-1 ring-white/10">
+                  <h3 className="font-semibold">{f.q}</h3>
+                  <p className="mt-2 text-white/80">{f.a}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          {/* Регистрация */}
+          <section id="register" className="mx-auto max-w-6xl px-4 py-16">
+            <div className="grid md:grid-cols-2 gap-8 items-start">
+              <div className="rounded-2xl p-6 bg-white/5 ring-1 ring-white/10">
+                <h2 className="text-2xl md:text-3xl font-bold">Регистрация</h2>
+                <p className="mt-2 text-white/70">Заполни короткую форму — добавлю тебя в закрытый чат, и 10 августа мы стартуем.</p>
+                <div className="mt-6">
+                  <iframe title="Регистрация — ИНТЕНСИВ ИМПУЛЬС" src="https://docs.google.com/forms/d/e/1FAIpQLSfez1GkUmMmNBIHZdc6xFJid3sk5AXIE9dQdv38qeFNByRPeQ/viewform?embedded=true" className="w-full rounded-2xl" style={{height: '1100px', border: 0}}></iframe>
+                  <div className="mt-4 text-sm text-white/60">Если форма не отображается, <a href="https://forms.gle/4HG6Ptfh6LgYW5aW6" target="_blank" rel="noreferrer" className="underline">открой её по ссылке</a>.</div>
+                </div>
+              </div>
+
+              <div className="rounded-2xl p-6 bg-white/5 ring-1 ring-white/10">
+                <h3 className="text-xl font-semibold">Что получаешь</h3>
+                <ul className="mt-3 space-y-2 text-white/80 list-disc list-inside">
+                  <li>5 недель практики + записи</li>
+                  <li>Аудиомедитации и чек‑листы</li>
+                  <li>Поддержка в чате на всё время интенсива</li>
+                  <li>План живых шагов</li>
+                  <li>Доступ к материалам 3 месяца</li>
+                </ul>
+                <div className="mt-6 rounded-xl bg-white/5 p-4">
+                  <p className="text-sm text-white/70">Вопросы? Напиши — подскажу, подойдёт ли интенсив тебе.</p>
+                  <div className="mt-3 flex flex-wrap gap-3">
+                    {CONFIG.telegramLink && (
+                      <a href={CONFIG.telegramLink} target="_blank" rel="noreferrer" className="rounded-xl bg-white text-slate-900 font-semibold px-4 py-2">Telegram</a>
+                    )}
+                    {CONFIG.whatsappLink && (
+                      <a href={CONFIG.whatsappLink} target="_blank" rel="noreferrer" className="rounded-xl bg-white text-slate-900 font-semibold px-4 py-2">WhatsApp</a>
+                    )}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* Подвал */}
+          <footer className="py-10 border-t border-white/10">
+            <div className="mx-auto max-w-6xl px-4 flex flex-col md:flex-row items-center justify-between gap-4 text-white/60 text-sm">
+              <div>© {new Date().getFullYear()} {CONFIG.brand}. Все права защищены.</div>
+              <div className="flex items-center gap-4">
+                <a href="#faq" className="hover:text-white">FAQ</a>
+                <a href="#register" className="hover:text-white">Регистрация</a>
+              </div>
+            </div>
+          </footer>
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById("root"));
+    root.render(<ImpulseIntensiveLanding />);
+  </script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "name": "impulse-landing",
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}
